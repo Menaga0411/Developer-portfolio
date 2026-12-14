@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menaga | Developer Portfolio</title>
+
+    <title>Menaga V. | Developer Portfolio</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -11,6 +14,7 @@
 
     <canvas id="stars-canvas"></canvas>
 
+    <!-- NAVIGATION -->
     <header>
         <nav>
             <h2>Menaga.</h2>
@@ -25,167 +29,502 @@
             </ul>
         </nav>
     </header>
+
     <main>
-    <section id="home">
-    <h1>
-        Hi, I'm
-        <span class="my-name">
-            <span class="sparkle-letter">M</span><span class="sparkle-letter">E</span><span class="sparkle-letter">N</span><span class="sparkle-letter">A</span><span class="sparkle-letter">G</span><span class="sparkle-letter">A</span>
-        </span>!
-    </h1>
 
-    <p class="intro-text">
-        I'm a Computer Science Engineering student
-        passionate about technology, programming and
-        web development. I love exploring new technologies,
-        learning new skills and turning creative ideas
-        into reality.
-    </p>
-</section>
-    <section id="about">
-        <h2>About Me</h2>
-        <p>
-            I'm currently pursuing my B.E. in
-            Computer Science and Engineering at
-            Sri Venkateshwara College of Engineering.
-            I enjoy learning new technologies
-            and building creative projects.
-        </p>
-    </section>
+        <!-- HOME SECTION -->
+        <section id="home">
 
-    
-    <section id="skills">
-        <h2>My Skills</h2>
-        <ul>
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>Java</li>
-            <li>Python</li>
-            <li>C Programming</li>
-        </ul>
-    </section>
+            <p class="welcome-text">
+                WELCOME TO MY CREATIVE SPACE ✨
+            </p>
 
-    
-    <section id="projects">
-        <h2>My Projects</h2>
+            <h1>
+                Hi, I'm
+                <span class="my-name">
+                    <span class="sparkle-letter">M</span>
+                    <span class="sparkle-letter">e</span>
+                    <span class="sparkle-letter">n</span>
+                    <span class="sparkle-letter">a</span>
+                    <span class="sparkle-letter">g</span>
+                    <span class="sparkle-letter">a</span>
+                    <span>&nbsp;</span>
+                    <span class="sparkle-letter">V</span>
+                    <span class="sparkle-letter">.</span>
+                </span>
+            </h1>
 
-        <h3>Stone Paper Scissors Game</h3>
-        <p>A simple Java game.</p>
+            <h2 class="home-subtitle">
+                Aspiring Software Developer
+            </h2>
 
-        <h3>Student Management System</h3>
-        <p>A project to manage student information.</p>
-        <h3>Java Swing Calculator</h3>
-        <p>A desktop calculator application built using Java Swing.</p>
-    </section>
-    <section id="achievement">
- <div class="achievement">
-    <h3>🏆 My Achievement</h3>
-    <p>
-        Earned the AI Fundamentals Digital Credential
-        from IBM SkillsBuild.
-    </p>
-    <span class="credential-tag">
-        IBM SkillsBuild • Artificial Intelligence
-    </span>
-</div>
-    </section>
-   
-    <section id="contact">
-        
-    <h2>Thank You for Visiting!</h2>
-    <p>
-        Thank you for exploring my portfolio.
-        I'm always excited to learn new technologies
-        and build creative projects.
-    </p>
-   
+            <p class="intro-text">
+                A Computer Science Engineering student passionate
+                about technology, programming and web development.
+                Curious to learn, excited to build and always ready
+                to turn creative ideas into reality.
+            </p>
 
-    <a href="https://github.com/Menaga0411"
-       target="_blank"
-       class="contact-btn">
-        Visit My GitHub
-    </a>
-</section>
+            <p class="home-hook">
+                "Curious mind, creative ideas, and a passion
+                for turning concepts into code."
+            </p>
 
-</main>
-<footer>
-    <p>© 2026 Menaga. All Rights Reserved.</p>
-    <p>Designed and Built with ❤️ by Menaga</p>
-</footer>
-<script>
-const canvas = document.getElementById("stars-canvas");
-const ctx = canvas.getContext("2d");
+            <div class="home-buttons">
+                <a href="#projects" class="home-btn">
+                    Explore My Work
+                </a>
 
-let stars = [];
+                <a href="#about" class="home-btn secondary-btn">
+                    About Me
+                </a>
+            </div>
 
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
+            <div class="social-links">
 
-    stars = [];
+                <a href="https://github.com/Menaga0411"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub ↗
+                </a>
 
-    for (let i = 0; i < 65; i++) {
-        stars.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            radius: Math.random() * 2 + 1,
-            speedX: (Math.random() - 0.5) * 0.6,
-            speedY: (Math.random() - 0.5) * 0.6,
-            color: Math.random() > 0.5 ? "#A855F7" : "#38BDF8"
-        });
-    }
-}
+                <a href="https://www.linkedin.com/in/menaga-v-81370b37a"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
 
-function animateStars() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+            </div>
 
-    stars.forEach((star, i) => {
-        star.x += star.speedX;
-        star.y += star.speedY;
+        </section>
 
-        if (star.x < 0 || star.x > canvas.width) {
-            star.speedX *= -1;
-        }
 
-        if (star.y < 0 || star.y > canvas.height) {
-            star.speedY *= -1;
-        }
+        <!-- ABOUT SECTION -->
+        <section id="about">
 
-        ctx.beginPath();
-        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+            <h2>About Me</h2>
 
-        ctx.shadowBlur = 15;
-        ctx.shadowColor = star.color;
-        ctx.fillStyle = star.color;
-        ctx.fill();
+            <p>
+                Hello! I'm Menaga, a second-year B.E. Computer Science
+                and Engineering student at Sri Venkateshwara College
+                of Engineering.
 
-        for (let j = i + 1; j < stars.length; j++) {
-            let other = stars[j];
+                I'm passionate about exploring the world of technology
+                and continuously improving my programming skills.
 
-            let dx = star.x - other.x;
-            let dy = star.y - other.y;
-            let distance = Math.sqrt(dx * dx + dy * dy);
+                I enjoy learning Java, Python, C Programming and
+                Web Development. I love building projects that help
+                me apply my knowledge and gain practical experience.
 
-            if (distance < 120) {
-                ctx.beginPath();
-                ctx.moveTo(star.x, star.y);
-                ctx.lineTo(other.x, other.y);
-                ctx.strokeStyle = 'rgba(150, 100, 255, ${1 - distance / 120})';
-                ctx.lineWidth = 0.5;
-                ctx.stroke();
+                My goal is to grow as a software developer and
+                create meaningful digital solutions.
+            </p>
+
+            <div class="about-details">
+
+                <div class="about-card">
+                    <h3>🎓 Education</h3>
+                    <p>B.E. Computer Science and Engineering</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>🏫 College</h3>
+                    <p>Sri Venkateshwara College of Engineering</p>
+                </div>
+
+                <div class="about-card">
+                    <h3>💻 Interests</h3>
+                    <p>Java, Web Development and Software Development</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SKILLS SECTION -->
+        <section id="skills">
+
+            <h2>My Skills</h2>
+
+            <p class="skills-intro">
+                Technologies and tools I am learning and working with.
+            </p>
+
+            <div class="skills-container">
+
+                <div class="skill-card">
+                    <h3>Programming Languages</h3>
+
+                    <div class="skill-list">
+                        <span>C</span>
+                        <span>C++</span>
+                        <span>Java</span>
+                        <span>Python</span>
+                    </div>
+                </div>
+
+
+                <div class="skill-card">
+                    <h3>Web Development</h3>
+
+                    <div class="skill-list">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                    </div>
+                </div>
+
+
+                <div class="skill-card">
+                    <h3>Database</h3>
+
+                    <div class="skill-list">
+                        <span>MySQL (Basic)</span>
+                    </div>
+                </div>
+
+
+                <div class="skill-card">
+                    <h3>Tools & Technologies</h3>
+
+                    <div class="skill-list">
+                        <span>Git</span>
+                        <span>GitHub</span>
+                        <span>VS Code</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects">
+
+            <h2>My Projects</h2>
+
+            <p class="projects-intro">
+                Here are some of the projects I have developed
+                while learning and exploring programming.
+            </p>
+
+            <div class="project-container">
+
+
+                <!-- PROJECT 1 -->
+                <div class="project-card">
+
+                    <div class="project-content">
+
+                        <span class="project-number">01</span>
+
+                        <h3>Stone Paper Scissors Game</h3>
+
+                        <p>
+                            An interactive Stone Paper Scissors game
+                            developed using Java, where the player
+                            competes against the computer.
+
+                            The computer generates random choices,
+                            and the program determines the winner
+                            based on the game rules.
+                        </p>
+
+                        <div class="project-info">
+                            <h4>Technologies Used</h4>
+                            <span>Java</span>
+                        </div>
+
+                        <div class="project-info">
+                            <h4>What I Learned</h4>
+                            <p>
+                                Conditional statements, loops,
+                                random number generation and
+                                basic Java programming.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="project-preview">
+                        <img
+                            src="images/stone-paper-scissors.png"
+                            alt="Stone Paper Scissors Game Screenshot"
+                            loading="lazy">
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 2 -->
+                <div class="project-card">
+
+                    <div class="project-content">
+
+                        <span class="project-number">02</span>
+
+                        <h3>Student Management System</h3>
+
+                        <p>
+                            A project designed to manage student
+                            information in an organized way.
+
+                            It helps handle student records and
+                            makes student information management
+                            easier and more systematic.
+                        </p>
+
+                        <div class="project-info">
+                            <h4>Project</h4>
+                            <span>Student Records Management</span>
+                        </div>
+
+                        <div class="project-info">
+                            <h4>What I Learned</h4>
+                            <p>
+                                Program structure, data management,
+                                problem-solving and implementing
+                                programming concepts in a project.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="project-preview">
+                        <img
+                            src="images/student-management.png"
+                            alt="Student Management System Screenshot"
+                            loading="lazy">
+                    </div>
+
+                </div>
+
+
+                <!-- PROJECT 3 -->
+                <div class="project-card">
+
+                    <div class="project-content">
+
+                        <span class="project-number">03</span>
+
+                        <h3>Java Swing Calculator</h3>
+
+                        <p>
+                            A desktop calculator application developed
+                            using Java Swing.
+
+                            It provides a graphical user interface
+                            with buttons and a display area to perform
+                            basic mathematical calculations.
+                        </p>
+
+                        <div class="project-info">
+                            <h4>Technologies Used</h4>
+                            <span>Java • Java Swing</span>
+                        </div>
+
+                        <div class="project-info">
+                            <h4>What I Learned</h4>
+                            <p>
+                                GUI development, JFrame, JButton,
+                                JTextField, event handling and
+                                basic object-oriented programming.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="project-preview">
+                        <img
+                            src="images/calculator.png"
+                            alt="Java Swing Calculator Screenshot"
+                            loading="lazy">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ACHIEVEMENT SECTION -->
+        <section id="achievement">
+
+            <div class="achievement">
+
+                <h3>🏆 My Achievement</h3>
+
+                <p>
+                    Earned the AI Fundamentals Digital Credential
+                    from IBM SkillsBuild.
+                </p>
+
+                <span class="credential-tag">
+                    IBM SkillsBuild • Artificial Intelligence
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+
+            <h2>Thank You for Visiting!</h2>
+
+            <p>
+                Thank you for exploring my portfolio.
+
+                I'm always excited to learn new technologies,
+                connect with like-minded people and build
+                creative projects.
+            </p>
+
+            <div class="contact-links">
+
+                <a href="https://github.com/Menaga0411"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-btn">
+                    Visit My GitHub
+                </a>
+
+                <a href="https://www.linkedin.com/in/menaga-v-81370b37a"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="contact-btn linkedin-btn">
+                    Visit My LinkedIn
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>© 2026 Menaga. All Rights Reserved.</p>
+
+        <p>Designed and Built with ❤️ by Menaga</p>
+
+    </footer>
+
+
+    <!-- STAR ANIMATION -->
+    <script>
+
+        const canvas = document.getElementById("stars-canvas");
+        const ctx = canvas.getContext("2d");
+
+        let stars = [];
+
+        function resizeCanvas() {
+
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            stars = [];
+
+            for (let i = 0; i < 65; i++) {
+
+                stars.push({
+
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.6,
+                    speedY: (Math.random() - 0.5) * 0.6,
+
+                    color: Math.random() > 0.5
+                        ? "#A855F7"
+                        : "#38BDF8"
+
+                });
+
             }
+
         }
-    });
 
-    ctx.shadowBlur = 0;
-    requestAnimationFrame(animateStars);
-}
 
-window.addEventListener("resize", resizeCanvas);
+        function animateStars() {
 
-resizeCanvas();
-animateStars();
-</script>
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            stars.forEach((star, i) => {
+
+                star.x += star.speedX;
+                star.y += star.speedY;
+
+                if (star.x < 0 || star.x > canvas.width) {
+                    star.speedX *= -1;
+                }
+
+                if (star.y < 0 || star.y > canvas.height) {
+                    star.speedY *= -1;
+                }
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    star.x,
+                    star.y,
+                    star.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.shadowBlur = 15;
+                ctx.shadowColor = star.color;
+                ctx.fillStyle = star.color;
+                ctx.fill();
+
+
+                for (let j = i + 1; j < stars.length; j++) {
+
+                    let other = stars[j];
+
+                    let dx = star.x - other.x;
+                    let dy = star.y - other.y;
+
+                    let distance = Math.sqrt(dx * dx + dy * dy);
+
+                    if (distance < 120) {
+
+                        ctx.beginPath();
+
+                        ctx.moveTo(star.x, star.y);
+                        ctx.lineTo(other.x, other.y);
+
+                        ctx.strokeStyle =
+                            `rgba(150, 100, 255, ${1 - distance / 120})`;
+
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+
+                    }
+
+                }
+
+            });
+
+            ctx.shadowBlur = 0;
+
+            requestAnimationFrame(animateStars);
+
+        }
+
+        window.addEventListener("resize", resizeCanvas);
+
+        resizeCanvas();
+        animateStars();
+
+    </script>
 
 </body>
 </html>
