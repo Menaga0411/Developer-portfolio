@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menaga | Developer Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <canvas id="stars-canvas"></canvas>
+
+    <header>
+        <nav>
+            <h2>Menaga.</h2>
+
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#achievement">Achievement</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+    <section id="home">
+    <h1>
+        Hi, I'm
+        <span class="my-name">
+            <span class="sparkle-letter">M</span><span class="sparkle-letter">E</span><span class="sparkle-letter">N</span><span class="sparkle-letter">A</span><span class="sparkle-letter">G</span><span class="sparkle-letter">A</span>
+        </span>!
+    </h1>
+
+    <p class="intro-text">
+        I'm a Computer Science Engineering student
+        passionate about technology, programming and
+        web development. I love exploring new technologies,
+        learning new skills and turning creative ideas
+        into reality.
+    </p>
+</section>
+    <section id="about">
+        <h2>About Me</h2>
+        <p>
+            I'm currently pursuing my B.E. in
+            Computer Science and Engineering at
+            Sri Venkateshwara College of Engineering.
+            I enjoy learning new technologies
+            and building creative projects.
+        </p>
+    </section>
+
+    
+    <section id="skills">
+        <h2>My Skills</h2>
+        <ul>
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>Java</li>
+            <li>Python</li>
+            <li>C Programming</li>
+        </ul>
+    </section>
+
+    
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <h3>Stone Paper Scissors Game</h3>
+        <p>A simple Java game.</p>
+
+        <h3>Student Management System</h3>
+        <p>A project to manage student information.</p>
+        <h3>Java Swing Calculator</h3>
+        <p>A desktop calculator application built using Java Swing.</p>
+    </section>
+    <section id="achievement">
+ <div class="achievement">
+    <h3>🏆 My Achievement</h3>
+    <p>
+        Earned the AI Fundamentals Digital Credential
+        from IBM SkillsBuild.
+    </p>
+    <span class="credential-tag">
+        IBM SkillsBuild • Artificial Intelligence
+    </span>
+</div>
+    </section>
+   
+    <section id="contact">
+        
+    <h2>Thank You for Visiting!</h2>
+    <p>
+        Thank you for exploring my portfolio.
+        I'm always excited to learn new technologies
+        and build creative projects.
+    </p>
+   
+
+    <a href="https://github.com/Menaga0411"
+       target="_blank"
+       class="contact-btn">
+        Visit My GitHub
+    </a>
+</section>
+
+</main>
+<footer>
+    <p>© 2026 Menaga. All Rights Reserved.</p>
+    <p>Designed and Built with ❤️ by Menaga</p>
+</footer>
+<script>
+const canvas = document.getElementById("stars-canvas");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 65; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            radius: Math.random() * 2 + 1,
+            speedX: (Math.random() - 0.5) * 0.6,
+            speedY: (Math.random() - 0.5) * 0.6,
+            color: Math.random() > 0.5 ? "#A855F7" : "#38BDF8"
+        });
+    }
+}
+
+function animateStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach((star, i) => {
+        star.x += star.speedX;
+        star.y += star.speedY;
+
+        if (star.x < 0 || star.x > canvas.width) {
+            star.speedX *= -1;
+        }
+
+        if (star.y < 0 || star.y > canvas.height) {
+            star.speedY *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+
+        ctx.shadowBlur = 15;
+        ctx.shadowColor = star.color;
+        ctx.fillStyle = star.color;
+        ctx.fill();
+
+        for (let j = i + 1; j < stars.length; j++) {
+            let other = stars[j];
+
+            let dx = star.x - other.x;
+            let dy = star.y - other.y;
+            let distance = Math.sqrt(dx * dx + dy * dy);
+
+            if (distance < 120) {
+                ctx.beginPath();
+                ctx.moveTo(star.x, star.y);
+                ctx.lineTo(other.x, other.y);
+                ctx.strokeStyle = 'rgba(150, 100, 255, ${1 - distance / 120})';
+                ctx.lineWidth = 0.5;
+                ctx.stroke();
+            }
+        }
+    });
+
+    ctx.shadowBlur = 0;
+    requestAnimationFrame(animateStars);
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+animateStars();
+</script>
+
+</body>
+</html>
